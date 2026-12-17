@@ -42,7 +42,7 @@
         "details": [
           {
             "label": "Challenge",
-            "text": "The owners needed a website of their own to showcase the chalet and receive booking requests directly."
+            "text": "The owner wanted a website of their own as an alternative to Airbnb, to showcase the chalet and receive booking requests directly."
           },
           {
             "label": "Solution",
@@ -50,7 +50,11 @@
           },
           {
             "label": "Result",
-            "text": "The site is live at chaletjaia.fr: guests can explore the chalet and send their request straight to the owners."
+            "text": "Live and fully working at chaletjaia.fr, with around 20 visitors a week so far."
+          },
+          {
+            "label": "Client feedback",
+            "text": "Happy with the work, and with my availability to add or change features and content as needs evolve."
           }
         ],
         "imageAlt": "Chalet Jaïa home page: photo of the wooden chalet in the snow and a “Request a booking” button"

@@ -42,7 +42,7 @@
         "details": [
           {
             "label": "Problème",
-            "text": "Les propriétaires avaient besoin d'un site à eux pour présenter le chalet et recevoir des demandes de réservation en direct."
+            "text": "Le propriétaire voulait un site à lui, comme alternative à Airbnb, pour présenter le chalet et recevoir des demandes de réservation en direct."
           },
           {
             "label": "Solution",
@@ -50,7 +50,11 @@
           },
           {
             "label": "Résultat",
-            "text": "Le site est en ligne sur chaletjaia.fr : les voyageurs découvrent le chalet et envoient leur demande directement aux propriétaires."
+            "text": "Site en ligne et fonctionnel sur chaletjaia.fr, avec environ 20 visiteurs par semaine pour l'instant."
+          },
+          {
+            "label": "Retour client",
+            "text": "Satisfait du travail, et de ma disponibilité pour ajouter ou modifier des fonctionnalités et du contenu au fil des besoins."
           }
         ],
         "imageAlt": "Page d'accueil du site Chalet Jaïa : photo du chalet en bois sous la neige et bouton « Demander une réservation »"
