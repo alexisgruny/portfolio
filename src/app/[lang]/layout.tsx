@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Geist } from "next/font/google";
 import { getDictionary, hasLocale, locales } from "@/i18n";
+import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -52,7 +53,10 @@ export default async function RootLayout({
       lang={lang}
       className={`${geistSans.variable} antialiased`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
