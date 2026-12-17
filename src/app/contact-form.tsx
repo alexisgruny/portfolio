@@ -5,8 +5,12 @@ import type { Dictionary, Locale } from "@/i18n";
 import { sendContactEmail } from "./actions";
 import type { ActionState } from "./actions";
 
+import { buttonPrimary } from "./ui";
+
+// text-base (16px) avoids the automatic zoom on iOS when focusing a field.
 const inputClass =
-  "w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm placeholder:text-zinc-600 focus:outline-none focus:border-rose-500/60 transition-colors";
+  "w-full rounded-lg border border-zinc-300 bg-white px-4 py-3 text-base text-zinc-900 placeholder:text-zinc-400 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20";
+const labelClass = "text-sm font-medium text-zinc-700";
 
 export function ContactForm({
   lang,
@@ -22,12 +26,15 @@ export function ContactForm({
 
   if (state && "success" in state) {
     return (
-      <div className="flex flex-col items-center gap-3 py-8">
-        <div className="w-12 h-12 rounded-full border border-green-500/40 bg-green-500/10 flex items-center justify-center text-green-400 text-xl">
+      <div role="status" className="flex flex-col items-start gap-3 py-4">
+        <div
+          aria-hidden="true"
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-accent-soft text-xl text-accent"
+        >
           ✓
         </div>
-        <p className="text-white font-semibold">{t.successTitle}</p>
-        <p className="text-zinc-400 text-sm">{t.successText}</p>
+        <p className="font-semibold text-zinc-900">{t.successTitle}</p>
+        <p className="text-zinc-600">{t.successText}</p>
       </div>
     );
   }
@@ -35,31 +42,33 @@ export function ContactForm({
   return (
     <form
       action={action}
-      className="w-full max-w-lg mx-auto flex flex-col gap-4 text-left"
+      className="flex w-full flex-col gap-5"
     >
       <input type="hidden" name="lang" value={lang} />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="name" className="text-xs text-zinc-500 font-mono">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div className="flex flex-col gap-2">
+          <label htmlFor="name" className={labelClass}>
             {t.name}
           </label>
           <input
             id="name"
             name="name"
             type="text"
+            autoComplete="name"
             required
             placeholder={t.namePlaceholder}
             className={inputClass}
           />
         </div>
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="email" className="text-xs text-zinc-500 font-mono">
+        <div className="flex flex-col gap-2">
+          <label htmlFor="email" className={labelClass}>
             {t.email}
           </label>
           <input
             id="email"
             name="email"
             type="email"
+            autoComplete="email"
             required
             placeholder={t.emailPlaceholder}
             className={inputClass}
@@ -67,8 +76,8 @@ export function ContactForm({
         </div>
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="message" className="text-xs text-zinc-500 font-mono">
+      <div className="flex flex-col gap-2">
+        <label htmlFor="message" className={labelClass}>
           {t.message}
         </label>
         <textarea
@@ -82,7 +91,7 @@ export function ContactForm({
       </div>
 
       {state && "error" in state && (
-        <p role="alert" className="text-rose-400 text-sm">
+        <p role="alert" className="text-sm text-red-700">
           {t.errors[state.error]}
         </p>
       )}
@@ -90,7 +99,7 @@ export function ContactForm({
       <button
         type="submit"
         disabled={pending}
-        className="self-center px-8 py-3.5 rounded-full bg-rose-600 hover:bg-rose-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-sm transition-all duration-200 hover:shadow-[0_0_30px_rgba(244,63,94,0.4)] hover:-translate-y-0.5"
+        className={`${buttonPrimary} self-start disabled:cursor-not-allowed disabled:opacity-60`}
       >
         {pending ? t.sending : t.submit}
       </button>

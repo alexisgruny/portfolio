@@ -1,125 +1,99 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import type { Dictionary, Locale } from "@/i18n";
 
 export function Navbar({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
+  const [menuOpen, setMenuOpen] = useState(false);
   const otherLang: Locale = lang === "fr" ? "en" : "fr";
-  const NAV_ITEMS = [
-    { id: "about", label: t.about },
-    { id: "projets", label: t.projects },
-    { id: "stack", label: t.stack },
-    { id: "contact", label: t.contact },
+  const items = [
+    { href: "#projects", label: t.projects },
+    { href: "#about", label: t.about },
+    { href: "#contact", label: t.contact },
   ];
 
-  const [visible, setVisible] = useState(true);
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const lastY = useRef(0);
-
   useEffect(() => {
-    const handler = () => {
-      const y = window.scrollY;
-      setScrolled(y > 60);
-      setVisible(y < 60 || y < lastY.current);
-      lastY.current = y;
-      if (y > 60) setMenuOpen(false);
-    };
-    window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
-  }, []);
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
-  const scrollTo = (id: string) => {
-    setMenuOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
+  const langSwitch = (
+    <Link
+      href={`/${otherLang}`}
+      hrefLang={otherLang}
+      lang={otherLang}
+      aria-label={`${otherLang.toUpperCase()} — ${t.switchLanguage}`}
+      className="rounded-full border border-zinc-300 px-3 py-1.5 text-xs font-semibold uppercase text-zinc-700 transition-colors hover:border-zinc-900 hover:text-zinc-900"
+    >
+      {otherLang}
+    </Link>
+  );
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled || menuOpen
-          ? "border-b border-zinc-800/50 bg-[#0a0a0a]/90 backdrop-blur-xl"
-          : ""
-      } ${visible ? "translate-y-0" : "-translate-y-full"}`}
-    >
-      <nav className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-        <button
-          onClick={() => scrollTo("hero")}
-          className="text-sm font-bold font-mono tracking-tight text-white hover:text-rose-400 transition-colors"
-        >
-          AG<span className="text-rose-500">.</span>
-        </button>
+    <header className="sticky top-0 z-50 border-b border-zinc-200/80 bg-white/90 backdrop-blur">
+      <nav
+        aria-label={t.label}
+        className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6"
+      >
+        <a href="#top" className="font-bold tracking-tight text-zinc-900">
+          Alexis Gruny
+        </a>
 
-        <div className="flex items-center gap-1">
-          {/* Desktop */}
-          <div className="hidden md:flex gap-1 text-sm text-zinc-400">
-            {NAV_ITEMS.map(({ id, label }) => (
-              <button
-                key={id}
-                onClick={() => scrollTo(id)}
-                className="px-3 py-2 rounded-lg hover:text-white hover:bg-zinc-800/50 transition-all duration-200"
-              >
-                {label}
-              </button>
+        {/* Desktop */}
+        <div className="hidden items-center gap-8 md:flex">
+          <ul className="flex gap-8 text-sm text-zinc-600">
+            {items.map(({ href, label }) => (
+              <li key={href}>
+                <a href={href} className="transition-colors hover:text-zinc-900">
+                  {label}
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
+          {langSwitch}
+        </div>
 
-          {/* Language switch */}
-          <Link
-            href={`/${otherLang}`}
-            hrefLang={otherLang}
-            lang={otherLang}
-            aria-label={`${otherLang.toUpperCase()} — ${t.switchLanguage}`}
-            className="px-3 py-2 rounded-lg text-xs font-mono font-semibold uppercase text-zinc-400 hover:text-white hover:bg-zinc-800/50 transition-all duration-200"
-          >
-            {otherLang}
-          </Link>
-
-          {/* Hamburger */}
+        {/* Mobile */}
+        <div className="flex items-center gap-2 md:hidden">
+          {langSwitch}
           <button
-            className="md:hidden flex flex-col justify-center gap-1.5 w-10 h-10 rounded-lg hover:bg-zinc-800/50 transition-colors"
-            onClick={() => setMenuOpen((o) => !o)}
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
             aria-label={menuOpen ? t.closeMenu : t.openMenu}
             aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full"
           >
             <span
-              className={`block w-5 h-0.5 mx-auto bg-white transition-all duration-200 origin-center ${
-                menuOpen ? "rotate-45 translate-y-[7px]" : ""
-              }`}
+              className={`block h-0.5 w-5 bg-zinc-900 transition-transform ${menuOpen ? "translate-y-1 rotate-45" : ""}`}
             />
             <span
-              className={`block w-5 h-0.5 mx-auto bg-white transition-all duration-200 ${
-                menuOpen ? "opacity-0 scale-x-0" : ""
-              }`}
-            />
-            <span
-              className={`block w-5 h-0.5 mx-auto bg-white transition-all duration-200 origin-center ${
-                menuOpen ? "-rotate-45 -translate-y-[7px]" : ""
-              }`}
+              className={`block h-0.5 w-5 bg-zinc-900 transition-transform ${menuOpen ? "-translate-y-1 -rotate-45" : ""}`}
             />
           </button>
         </div>
       </nav>
 
-      {/* Mobile dropdown */}
-      <div
-        className={`md:hidden overflow-hidden transition-all duration-300 ${
-          menuOpen ? "max-h-64" : "max-h-0"
-        }`}
+      <ul
+        id="mobile-menu"
+        hidden={!menuOpen}
+        className="border-t border-zinc-200 bg-white md:hidden"
       >
-        <div className="border-t border-zinc-800/50">
-          {NAV_ITEMS.map(({ id, label }) => (
-            <button
-              key={id}
-              onClick={() => scrollTo(id)}
-              className="w-full text-left px-6 py-4 text-sm text-zinc-300 hover:text-white hover:bg-zinc-800/30 active:bg-zinc-800/50 transition-colors border-b border-zinc-800/30 last:border-b-0"
+        {items.map(({ href, label }) => (
+          <li key={href}>
+            <a
+              href={href}
+              onClick={() => setMenuOpen(false)}
+              className="block px-6 py-4 text-zinc-700 hover:bg-zinc-50 hover:text-zinc-900"
             >
               {label}
-            </button>
-          ))}
-        </div>
-      </div>
+            </a>
+          </li>
+        ))}
+      </ul>
     </header>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Geist } from "next/font/google";
 import { getDictionary, locales } from "@/i18n";
+import { buttonPrimary } from "./ui";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -17,29 +18,28 @@ export const metadata: Metadata = {
 // This page receives no locale, so it shows both languages.
 export default function GlobalNotFound() {
   return (
-    <html lang="fr" className={`${geistSans.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
-        <main className="min-h-screen bg-[#0a0a0a] text-white flex flex-col items-center justify-center gap-10 px-6 text-center font-sans">
-          <div
-            aria-hidden="true"
-            className="noise fixed inset-0 z-[2] pointer-events-none"
-          />
-          <h1 className="relative z-10 text-8xl sm:text-[10rem] font-bold leading-none text-white">
+    <html lang="fr" className={`${geistSans.variable} antialiased`}>
+      <body>
+        <main className="flex min-h-screen flex-col items-center justify-center gap-12 px-6 text-center">
+          <h1 className="text-8xl font-bold tracking-tight text-zinc-900 sm:text-9xl">
             404
           </h1>
-          <div className="relative z-10 flex flex-col sm:flex-row gap-10 sm:gap-16">
+          <div className="flex flex-col gap-12 sm:flex-row sm:gap-20">
             {locales.map((lang) => {
               const t = getDictionary(lang).notFound;
               return (
-                <div key={lang} lang={lang} className="flex flex-col items-center gap-4">
-                  <p className="text-rose-400 text-xs font-mono tracking-[0.25em] uppercase">
+                <div
+                  key={lang}
+                  lang={lang}
+                  className="flex flex-col items-center gap-4"
+                >
+                  <p className="text-sm font-semibold uppercase tracking-widest text-accent">
                     {t.eyebrow}
                   </p>
-                  <p className="text-zinc-400 max-w-xs leading-relaxed">{t.text}</p>
-                  <Link
-                    href={`/${lang}`}
-                    className="px-6 py-3 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold transition-all duration-200 hover:shadow-[0_0_30px_rgba(244,63,94,0.5)] hover:-translate-y-0.5"
-                  >
+                  <p className="max-w-xs leading-relaxed text-zinc-600">
+                    {t.text}
+                  </p>
+                  <Link href={`/${lang}`} className={buttonPrimary}>
                     {t.back}
                   </Link>
                 </div>

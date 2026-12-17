@@ -1,17 +1,21 @@
-import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "@/i18n";
 import { ContactForm } from "../contact-form";
 import { Navbar } from "../navbar";
 import { ProjectCard } from "../project-card";
 import type { Project } from "../project-card";
-import { ScrollHint } from "../scroll-hint";
-import { ScrollReveal } from "../scroll-reveal";
+import {
+  buttonPrimary,
+  buttonSecondary,
+  container,
+  GitHubIcon,
+  SectionHeading,
+} from "../ui";
 
 // Only /fr and /en exist; any other first segment is a 404.
 export const dynamicParams = false;
 
-// ─── Data ─────────────────────────────────────────────────────────────────────
+// ─── Data (not translated) ────────────────────────────────────────────────────
 
 // Texts (description, image alt) live in the dictionaries, under projects.items.<id>.
 const PROJECTS: Project[] = [
@@ -33,47 +37,15 @@ const PROJECTS: Project[] = [
   },
 ];
 
-type StackItem = {
-  label: string;
-  colorClass: string;
-};
-
-const STACK: StackItem[] = [
-  {
-    label: "React",
-    colorClass:
-      "border-cyan-500/40 text-cyan-300 hover:border-cyan-400 hover:text-cyan-200",
-  },
-  {
-    label: "Next.js",
-    colorClass:
-      "border-zinc-500/40 text-zinc-200 hover:border-zinc-300 hover:text-white",
-  },
-  {
-    label: "Node.js",
-    colorClass:
-      "border-green-500/40 text-green-300 hover:border-green-400 hover:text-green-200",
-  },
-  {
-    label: "TypeScript",
-    colorClass:
-      "border-blue-500/40 text-blue-300 hover:border-blue-400 hover:text-blue-200",
-  },
-  {
-    label: "JavaScript",
-    colorClass:
-      "border-yellow-500/40 text-yellow-300 hover:border-yellow-400 hover:text-yellow-200",
-  },
-  {
-    label: "Git",
-    colorClass:
-      "border-orange-500/40 text-orange-300 hover:border-orange-400 hover:text-orange-200",
-  },
-  {
-    label: "Tailwind",
-    colorClass:
-      "border-teal-500/40 text-teal-300 hover:border-teal-400 hover:text-teal-200",
-  },
+const STACK = [
+  "TypeScript",
+  "React",
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Prisma",
+  "Tailwind CSS",
+  "PHP / Symfony",
 ];
 
 const CONTACT = {
@@ -81,39 +53,6 @@ const CONTACT = {
   github: "https://github.com/alexisgruny",
   malt: "https://www.malt.fr/profile/alexisgruny",
 };
-
-// ─── Icons ────────────────────────────────────────────────────────────────────
-
-function GitHubIcon({ className = "w-5 h-5" }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      fill="currentColor"
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-    >
-      <path
-        fillRule="evenodd"
-        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-        clipRule="evenodd"
-      />
-    </svg>
-  );
-}
-
-// ─── Stack Badge ──────────────────────────────────────────────────────────────
-
-function StackBadge({ item, delay }: { item: StackItem; delay: number }) {
-  return (
-    <span
-      data-animate
-      style={{ "--reveal-delay": `${delay}s` } as CSSProperties}
-      className={`reveal px-4 py-2 rounded-full border text-sm font-medium transition-all duration-200 cursor-default hover:-translate-y-0.5 ${item.colorClass}`}
-    >
-      {item.label}
-    </span>
-  );
-}
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
@@ -123,297 +62,169 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const t = getDictionary(lang);
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white font-sans">
-      <div
-        aria-hidden="true"
-        className="noise fixed inset-0 z-[2] pointer-events-none"
-      />
-
-      <ScrollReveal />
+    <>
       <Navbar lang={lang} t={t.nav} />
 
-      {/* ══════════════════════════════════════════════════════ HERO */}
-      <section
-        id="hero"
-        className="relative min-h-screen flex flex-col items-center justify-center px-6 text-center overflow-hidden"
-      >
-        <div
-          aria-hidden="true"
-          className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] rounded-full bg-rose-500/5 blur-[120px] pointer-events-none"
-        />
-
-        <div className="relative z-10 flex flex-col items-center gap-5 max-w-3xl w-full">
-          <div
-            className="animate-hero-in flex flex-wrap items-center justify-center gap-3"
-            style={{ animationDelay: "0s" }}
-          >
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-green-500/30 bg-green-500/5 text-green-400 text-xs font-mono">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+      <main>
+        {/* ── Hero ── */}
+        <section id="top" className="pb-24 pt-20 sm:pb-36 sm:pt-32">
+          <div className={container}>
+            <p className="mb-6 text-sm font-semibold uppercase tracking-widest text-accent">
+              {t.hero.role}
+            </p>
+            <h1 className="text-5xl font-bold tracking-tight text-zinc-900 sm:text-7xl">
+              Alexis Gruny
+            </h1>
+            <p className="mt-6 max-w-2xl text-xl leading-relaxed text-zinc-600 sm:text-2xl">
+              {t.hero.lead}
+            </p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <a href="#projects" className={buttonPrimary}>
+                {t.hero.ctaProjects}
+              </a>
+              <a href="#contact" className={buttonSecondary}>
+                {t.hero.ctaContact}
+              </a>
+            </div>
+            <p className="mt-10 flex items-center gap-2 text-sm text-zinc-500">
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 rounded-full bg-accent"
+              />
               {t.hero.available}
-            </div>
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-zinc-700/60 text-zinc-500 text-xs font-mono">
-              {t.hero.location}
+            </p>
+          </div>
+        </section>
+
+        {/* ── Projects ── */}
+        <section
+          id="projects"
+          aria-labelledby="projects-title"
+          className="border-t border-zinc-200 py-24 sm:py-32"
+        >
+          <div className={container}>
+            <SectionHeading
+              id="projects-title"
+              eyebrow={t.projects.eyebrow}
+              title={t.projects.title}
+            />
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+              {PROJECTS.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  texts={t.projects.items[project.id]}
+                  sourceCodeLabel={t.projects.sourceCode}
+                />
+              ))}
             </div>
           </div>
+        </section>
 
-          <p
-            className="animate-hero-in text-rose-400 text-xs font-mono tracking-[0.25em] uppercase"
-            style={{ animationDelay: "0.1s" }}
-          >
-            {t.hero.greeting}
-          </p>
-
-          <h1
-            className="flex flex-wrap items-end justify-center gap-x-[0.3em] text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight leading-none text-white"
-            aria-label="Alexis Gruny"
-          >
-            {(["Alexis", "Gruny"] as const).map((word, wi) => (
-              <span key={word} className="whitespace-nowrap">
-                {word.split("").map((char, i) => {
-                  const delay = 0.2 + (wi === 0 ? i : 7 + i) * 0.05;
-                  return (
-                    <span
-                      key={i}
-                      className="animate-letter"
-                      style={{ animationDelay: `${delay}s` }}
-                    >
-                      {char}
-                    </span>
-                  );
-                })}
-              </span>
-            ))}
-          </h1>
-
-          <p
-            className="animate-hero-in text-zinc-500 text-sm sm:text-base italic"
-            style={{ animationDelay: "0.95s" }}
-          >
-            {t.hero.tagline}
-          </p>
-
-          <p
-            className="animate-hero-in text-zinc-200 text-lg sm:text-xl font-medium"
-            style={{ animationDelay: "1.1s" }}
-          >
-            {t.hero.role}
-          </p>
-
-          <div
-            className="animate-hero-in flex flex-wrap gap-4 justify-center mt-2"
-            style={{ animationDelay: "1.25s" }}
-          >
-            <a
-              href="#contact"
-              className="px-6 py-3 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold transition-all duration-200 hover:shadow-[0_0_30px_rgba(244,63,94,0.5)] hover:-translate-y-0.5"
-            >
-              {t.hero.ctaContact}
-            </a>
-            <a
-              href={CONTACT.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3 rounded-full border border-zinc-700 hover:border-zinc-500 text-zinc-300 hover:text-white text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2"
-            >
-              <GitHubIcon className="w-4 h-4" />
-              GitHub
-            </a>
-          </div>
-        </div>
-
-        <ScrollHint label={t.hero.scroll} />
-      </section>
-
-      {/* ══════════════════════════════════════════════════ À PROPOS */}
-      <section id="about" className="py-28 px-6">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-            <div>
-              <div data-animate className="reveal mb-6">
-                <p className="text-rose-400 text-xs font-mono tracking-[0.25em] uppercase mb-2">
-                  {t.about.eyebrow}
-                </p>
-                <h2 className="text-3xl sm:text-4xl font-bold">
-                  {t.about.title}
-                </h2>
-              </div>
-              <div
-                data-animate
-                className="reveal space-y-4 text-zinc-400 leading-relaxed"
-                style={{ "--reveal-delay": "0.1s" } as CSSProperties}
-              >
+        {/* ── About ── */}
+        <section
+          id="about"
+          aria-labelledby="about-title"
+          className="border-t border-zinc-200 py-24 sm:py-32"
+        >
+          <div className={container}>
+            <SectionHeading
+              id="about-title"
+              eyebrow={t.about.eyebrow}
+              title={t.about.title}
+            />
+            <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
+              <div className="space-y-5 text-lg leading-relaxed text-zinc-600 md:col-span-2">
                 {t.about.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
-                <p className="text-zinc-500 text-sm italic border-l-2 border-rose-500/40 pl-4">
-                  {t.about.aside}
-                </p>
+                <p>{t.about.aside}</p>
               </div>
-            </div>
-
-            <div
-              data-animate
-              className="reveal hidden md:block"
-              style={{ "--reveal-delay": "0.15s" } as CSSProperties}
-            >
-              <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 overflow-hidden">
-                <div className="flex items-center gap-1.5 px-4 py-3 border-b border-zinc-800 bg-zinc-900/80">
-                  <div className="w-3 h-3 rounded-full bg-red-500/60" />
-                  <div className="w-3 h-3 rounded-full bg-yellow-500/60" />
-                  <div className="w-3 h-3 rounded-full bg-green-500/60" />
-                  <span className="ml-2 text-xs text-zinc-500 font-mono">
-                    about.ts
-                  </span>
-                </div>
-                <div className="p-5 font-mono text-xs leading-7">
-                  <p>
-                    <span className="text-rose-400">const</span>{" "}
-                    <span className="text-cyan-300">dev</span>{" "}
-                    <span className="text-zinc-400">=</span> {"{"}
-                  </p>
-                  <p className="ml-4">
-                    <span className="text-zinc-400">name:</span>{" "}
-                    <span className="text-green-300">&quot;Alexis Gruny&quot;</span>,
-                  </p>
-                  <p className="ml-4">
-                    <span className="text-zinc-400">role:</span>{" "}
-                    <span className="text-green-300">&quot;Fullstack Dev&quot;</span>,
-                  </p>
-                  <p className="ml-4">
-                    <span className="text-zinc-400">location:</span>{" "}
-                    <span className="text-green-300">&quot;Tokyo 🇯🇵&quot;</span>,
-                  </p>
-                  <p className="ml-4">
-                    <span className="text-zinc-400">stack:</span> [
-                  </p>
-                  <p className="ml-8">
-                    <span className="text-yellow-300">&quot;React&quot;</span>,{" "}
-                    <span className="text-yellow-300">&quot;Next.js&quot;</span>,
-                  </p>
-                  <p className="ml-8">
-                    <span className="text-yellow-300">&quot;Node.js&quot;</span>,{" "}
-                    <span className="text-yellow-300">&quot;TypeScript&quot;</span>,
-                  </p>
-                  <p className="ml-4">],</p>
-                  <p className="ml-4">
-                    <span className="text-zinc-400">available:</span>{" "}
-                    <span className="text-rose-300">true</span>,
-                  </p>
-                  <p className="ml-4 text-zinc-600">
-                    {`// open to missions & CDI`}
-                  </p>
-                  <p>{"}"}</p>
-                </div>
+              <div>
+                <h3 className="mb-4 text-sm font-semibold uppercase tracking-widest text-zinc-500">
+                  {t.about.stackTitle}
+                </h3>
+                <ul className="flex flex-wrap gap-2">
+                  {STACK.map((tech) => (
+                    <li
+                      key={tech}
+                      className="rounded-full border border-zinc-200 px-3 py-1 text-sm text-zinc-700"
+                    >
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ══════════════════════════════════════════════════ PROJETS */}
-      <section id="projets" className="py-28 px-6">
-        <div className="max-w-5xl mx-auto">
-          <div data-animate className="reveal mb-14">
-            <p className="text-rose-400 text-xs font-mono tracking-[0.25em] uppercase mb-2">
-              {t.projects.eyebrow}
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-bold">
-              {t.projects.title}
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {PROJECTS.map((project, i) => (
-              <ProjectCard
-                key={project.title}
-                project={project}
-                texts={t.projects.items[project.id]}
-                sourceCodeLabel={t.projects.sourceCode}
-                delay={i * 0.15}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════════════════════════ STACK */}
-      <section id="stack" className="py-28 px-6">
-        <div className="max-w-5xl mx-auto">
-          <div data-animate className="reveal mb-14">
-            <p className="text-cyan-400 text-xs font-mono tracking-[0.25em] uppercase mb-2">
-              {t.stack.eyebrow}
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-bold">
-              {t.stack.title}
-            </h2>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            {STACK.map((item, i) => (
-              <StackBadge key={item.label} item={item} delay={i * 0.07} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════ CONTACT */}
-      <section id="contact" className="py-28 px-6 relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[300px] rounded-full bg-rose-500/5 blur-[120px] pointer-events-none"
-        />
-        <div className="max-w-5xl mx-auto text-center relative z-10">
-          <div data-animate className="reveal">
-            <p className="text-rose-400 text-xs font-mono tracking-[0.25em] uppercase mb-4">
+        {/* ── Contact ── */}
+        <section
+          id="contact"
+          aria-labelledby="contact-title"
+          className="border-t border-zinc-200 bg-zinc-50 py-24 sm:py-32"
+        >
+          <div className={`${container} max-w-2xl`}>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-accent">
               {t.contact.eyebrow}
             </p>
-            <h2 className="text-4xl sm:text-6xl font-bold mb-5">
-              {t.contact.titleStart}{" "}
-              <span className="text-rose-400">{t.contact.titleAccent}</span>
+            <h2
+              id="contact-title"
+              className="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl"
+            >
+              {t.contact.titleStart} {t.contact.titleAccent}
             </h2>
-            <p className="text-zinc-400 mb-8 max-w-md mx-auto leading-relaxed">
+            <p className="mb-10 mt-4 text-lg leading-relaxed text-zinc-600">
               {t.contact.intro}
             </p>
             <ContactForm lang={lang} t={t.form} />
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      {/* ══════════════════════════════════════════════════ FOOTER */}
-      <footer className="border-t border-zinc-800/60 py-10 px-6">
-        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-zinc-600 text-sm">
-            © 2026{" "}
-            <span className="text-zinc-400 font-medium">Alexis Gruny</span>
-          </p>
-          <nav
-            className="flex gap-6 text-sm text-zinc-500"
+      {/* ── Footer ── */}
+      <footer className="border-t border-zinc-200 py-10">
+        <div
+          className={`${container} flex flex-col items-center justify-between gap-4 text-sm text-zinc-500 sm:flex-row`}
+        >
+          <p>© {new Date().getFullYear()} Alexis Gruny</p>
+          <ul
             aria-label={t.footer.socialLinks}
+            className="flex flex-wrap items-center justify-center gap-6"
           >
-            <a
-              href={CONTACT.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors flex items-center gap-1.5"
-            >
-              <GitHubIcon className="w-4 h-4" />
-              GitHub
-            </a>
-            <a
-              href={CONTACT.malt}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
-            >
-              Malt
-            </a>
-            <a
-              href={`mailto:${CONTACT.email}`}
-              className="hover:text-white transition-colors"
-            >
-              {CONTACT.email}
-            </a>
-          </nav>
+            <li>
+              <a
+                href={CONTACT.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 hover:text-zinc-900"
+              >
+                <GitHubIcon className="h-4 w-4" />
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a
+                href={CONTACT.malt}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-zinc-900"
+              >
+                Malt
+              </a>
+            </li>
+            <li>
+              <a
+                href={`mailto:${CONTACT.email}`}
+                className="hover:text-zinc-900"
+              >
+                {CONTACT.email}
+              </a>
+            </li>
+          </ul>
         </div>
       </footer>
-    </div>
+    </>
   );
 }

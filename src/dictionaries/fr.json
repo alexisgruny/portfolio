@@ -4,22 +4,20 @@
     "description": "Portfolio d'Alexis Gruny, développeur web fullstack React, Next.js & Node.js. Basé à Tokyo 🇯🇵, disponible en remote."
   },
   "nav": {
+    "label": "Navigation principale",
     "about": "À propos",
     "projects": "Projets",
-    "stack": "Stack",
     "contact": "Contact",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
     "switchLanguage": "Read in English"
   },
   "hero": {
-    "available": "Disponible pour missions",
-    "location": "🇯🇵 Tokyo • Remote",
-    "greeting": "Bonjour, je suis",
-    "tagline": "Je construis des trucs sur internet le jour, je feed en ranked la nuit.",
-    "role": "Développeur Web Fullstack — React, Next.js & Node.js",
-    "ctaContact": "Me contacter",
-    "scroll": "scroll"
+    "role": "Développeur web fullstack · Tokyo",
+    "lead": "Je crée des sites vitrines et des applications web modernes, rapides et bien référencés.",
+    "available": "Disponible pour de nouveaux projets",
+    "ctaProjects": "Voir mes projets",
+    "ctaContact": "Me contacter"
   },
   "about": {
     "eyebrow": "À propos",
@@ -28,7 +26,8 @@
       "Développeur web fullstack basé à Tokyo. Je code des applis de A à Z — de la DB à l'interface — avec une obsession pour les détails qui changent vraiment quelque chose.",
       "React et Next.js au quotidien, Node.js côté back. J'aime les projets concrets avec de vraies contraintes, pas les PoC qui restent dans un drawer."
     ],
-    "aside": "Le soir, je feed en ranked sur League of Legends. C'est pas glorieux, mais c'est honnête."
+    "aside": "Le soir, je feed en ranked sur League of Legends. C'est pas glorieux, mais c'est honnête.",
+    "stackTitle": "Technologies"
   },
   "projects": {
     "eyebrow": "Projets",
@@ -45,10 +44,6 @@
       }
     }
   },
-  "stack": {
-    "eyebrow": "Stack",
-    "title": "Avec quoi je travaille"
-  },
   "contact": {
     "eyebrow": "Contact",
     "titleStart": "Travaillons",
@@ -57,7 +52,7 @@
   },
   "form": {
     "name": "Nom",
-    "namePlaceholder": "Alexis Gruny",
+    "namePlaceholder": "Marie Dupont",
     "email": "Email",
     "emailPlaceholder": "toi@exemple.com",
     "message": "Message",
@@ -78,7 +73,7 @@
   },
   "notFound": {
     "eyebrow": "Erreur 404",
-    "text": "Cette page n'existe pas. Tu t'es peut-être perdu.",
+    "text": "Cette page n'existe pas ou a été déplacée.",
     "back": "Retour à l'accueil"
   }
 }

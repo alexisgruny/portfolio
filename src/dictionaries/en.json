@@ -4,22 +4,20 @@
     "description": "Portfolio of Alexis Gruny, fullstack web developer (React, Next.js & Node.js). Based in Tokyo 🇯🇵, available remotely."
   },
   "nav": {
+    "label": "Main navigation",
     "about": "About",
     "projects": "Projects",
-    "stack": "Stack",
     "contact": "Contact",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "switchLanguage": "Lire en français"
   },
   "hero": {
-    "available": "Available for work",
-    "location": "🇯🇵 Tokyo • Remote",
-    "greeting": "Hi, I'm",
-    "tagline": "I build things on the internet by day and lose ranked games by night.",
-    "role": "Fullstack Web Developer — React, Next.js & Node.js",
-    "ctaContact": "Contact me",
-    "scroll": "scroll"
+    "role": "Fullstack web developer · Tokyo",
+    "lead": "I build modern, fast and search-engine-friendly websites and web applications.",
+    "available": "Available for new projects",
+    "ctaProjects": "See my projects",
+    "ctaContact": "Contact me"
   },
   "about": {
     "eyebrow": "About",
@@ -28,7 +26,8 @@
       "Fullstack web developer based in Tokyo. I build apps end to end — from the database to the interface — with an obsession for the details that actually make a difference.",
       "React and Next.js every day, Node.js on the back end. I like concrete projects with real constraints, not proofs of concept that end up in a drawer."
     ],
-    "aside": "In the evening, I lose ranked games on League of Legends. Not glorious, but honest."
+    "aside": "In the evening, I lose ranked games on League of Legends. Not glorious, but honest.",
+    "stackTitle": "Tech stack"
   },
   "projects": {
     "eyebrow": "Projects",
@@ -44,10 +43,6 @@
         "imageAlt": "Preview of the Pokémon TCG Trade app"
       }
     }
-  },
-  "stack": {
-    "eyebrow": "Stack",
-    "title": "What I work with"
   },
   "contact": {
     "eyebrow": "Contact",
@@ -78,7 +73,7 @@
   },
   "notFound": {
     "eyebrow": "Error 404",
-    "text": "This page doesn't exist. You may be lost.",
+    "text": "This page doesn't exist or has been moved.",
     "back": "Back to home"
   }
 }
