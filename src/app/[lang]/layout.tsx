@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Geist } from "next/font/google";
-import { getDictionary, hasLocale, locales } from "@/i18n";
+import { defaultLocale, getDictionary, hasLocale, locales } from "@/i18n";
+import type { Locale } from "@/i18n";
+import { SITE } from "@/site";
 import "../globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
+
+const OG_LOCALES: Record<Locale, string> = { fr: "fr_FR", en: "en_US" };
 
 // Both languages are generated at build time.
 export function generateStaticParams() {
@@ -22,18 +26,29 @@ export async function generateMetadata({
   const { meta } = getDictionary(lang);
 
   return {
+    // Relative URLs below (canonical, alternates, OG image) resolve against this.
+    metadataBase: new URL(SITE.url),
     title: meta.title,
     description: meta.description,
+    authors: [{ name: SITE.name, url: SITE.url }],
+    alternates: {
+      canonical: `/${lang}`,
+      languages: {
+        ...Object.fromEntries(locales.map((l) => [l, `/${l}`])),
+        "x-default": `/${defaultLocale}`,
+      },
+    },
     openGraph: {
+      type: "website",
+      url: `/${lang}`,
+      siteName: SITE.name,
       title: meta.title,
       description: meta.description,
-      url: `https://alexisgrunyportfolio.vercel.app/${lang}`,
-      siteName: "Alexis Gruny",
-      locale: lang === "fr" ? "fr_FR" : "en_US",
-      type: "website",
+      locale: OG_LOCALES[lang],
+      alternateLocale: locales.filter((l) => l !== lang).map((l) => OG_LOCALES[l]),
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: meta.title,
       description: meta.description,
     },

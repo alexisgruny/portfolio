@@ -1,7 +1,9 @@
 {
   "meta": {
-    "title": "Alexis Gruny — Développeur Web Fullstack",
-    "description": "Portfolio d'Alexis Gruny, développeur web fullstack React, Next.js & Node.js. Basé à Tokyo 🇯🇵, disponible en remote."
+    "title": "Alexis Gruny · Développeur web fullstack freelance",
+    "description": "Développeur web fullstack basé à Tokyo. Je crée des sites vitrines et des applications web modernes, rapides et bien référencés, avec Next.js, React et Node.js.",
+    "ogAlt": "Alexis Gruny, développeur web fullstack : sites vitrines et applications web",
+    "jobTitle": "Développeur web fullstack"
   },
   "nav": {
     "label": "Navigation principale",

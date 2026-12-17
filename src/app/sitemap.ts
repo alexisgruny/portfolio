@@ -1,17 +1,16 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/i18n/config";
-
-const SITE_URL = "https://alexisgrunyportfolio.vercel.app";
+import { SITE } from "@/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return locales.map((lang) => ({
-    url: `${SITE_URL}/${lang}`,
+    url: `${SITE.url}/${lang}`,
     lastModified: new Date(),
     changeFrequency: "monthly",
     priority: 1,
     alternates: {
       languages: Object.fromEntries(
-        locales.map((other) => [other, `${SITE_URL}/${other}`])
+        locales.map((other) => [other, `${SITE.url}/${other}`])
       ),
     },
   }));

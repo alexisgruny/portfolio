@@ -63,8 +63,30 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   if (!hasLocale(lang)) notFound();
   const t = getDictionary(lang);
 
+  // Structured data for search engines (schema.org Person).
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: SITE.name,
+    url: `${SITE.url}/${lang}`,
+    email: `mailto:${SITE.email}`,
+    jobTitle: t.meta.jobTitle,
+    description: t.meta.description,
+    address: { "@type": "PostalAddress", addressLocality: "Tokyo", addressCountry: "JP" },
+    knowsLanguage: ["fr", "en", "ja"],
+    knowsAbout: STACK,
+    sameAs: [SITE.github, SITE.malt],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        // Escape "<" so the JSON can never close the script tag.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Navbar lang={lang} t={t.nav} />
 
       <main>
