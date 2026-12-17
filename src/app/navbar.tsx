@@ -9,6 +9,7 @@ export function Navbar({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
   const otherLang: Locale = lang === "fr" ? "en" : "fr";
   const items = [
     { href: "#projects", label: t.projects },
+    { href: "#services", label: t.services },
     { href: "#about", label: t.about },
     { href: "#contact", label: t.contact },
   ];

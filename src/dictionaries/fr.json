@@ -5,8 +5,9 @@
   },
   "nav": {
     "label": "Navigation principale",
-    "about": "À propos",
     "projects": "Projets",
+    "services": "Services",
+    "about": "À propos",
     "contact": "Contact",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
@@ -18,16 +19,6 @@
     "available": "Disponible pour de nouveaux projets",
     "ctaProjects": "Voir mes projets",
     "ctaContact": "Me contacter"
-  },
-  "about": {
-    "eyebrow": "À propos",
-    "title": "Qui suis-je ?",
-    "paragraphs": [
-      "Développeur web fullstack basé à Tokyo. Je code des applis de A à Z — de la DB à l'interface — avec une obsession pour les détails qui changent vraiment quelque chose.",
-      "React et Next.js au quotidien, Node.js côté back. J'aime les projets concrets avec de vraies contraintes, pas les PoC qui restent dans un drawer."
-    ],
-    "aside": "Le soir, je feed en ranked sur League of Legends. C'est pas glorieux, mais c'est honnête.",
-    "stackTitle": "Technologies"
   },
   "projects": {
     "eyebrow": "Projets",
@@ -76,28 +67,84 @@
       }
     }
   },
+  "services": {
+    "eyebrow": "Services",
+    "title": "Ce que je peux faire pour vous",
+    "exampleLabel": "Exemple :",
+    "items": [
+      {
+        "title": "Site vitrine",
+        "text": "Pour les petites entreprises, artisans, gîtes et locations de vacances qui veulent être trouvés sur Google et inspirer confiance.",
+        "points": [
+          "Design sur mesure, pensé pour le mobile",
+          "Chargement rapide et bon référencement (SEO)",
+          "Formulaire de contact ou de demande de réservation",
+          "Mise en ligne, puis modifications quand vous en avez besoin"
+        ],
+        "example": "Chalet Jaïa"
+      },
+      {
+        "title": "Application web sur mesure",
+        "text": "Quand un simple site ne suffit plus : comptes utilisateurs, base de données, outil interne ou produit en ligne.",
+        "points": [
+          "Comptes utilisateurs et connexion sécurisée",
+          "Base de données PostgreSQL",
+          "Interface claire, pensée pour vos utilisateurs",
+          "Hébergement et mise en production"
+        ],
+        "example": "MoriWords"
+      },
+      {
+        "title": "Intégration d'IA",
+        "text": "Ajouter une fonctionnalité d'IA utile à un site existant, en gardant les coûts sous contrôle.",
+        "points": [
+          "Analyse, résumé ou génération de texte",
+          "Cache pour limiter les appels à l'API et les coûts",
+          "Intégration à votre site ou à vos outils actuels"
+        ],
+        "example": "MoriWords, 92 % des mots servis sans appel à l'IA"
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "À propos",
+    "title": "Un développeur français à Tokyo",
+    "paragraphs": [
+      "Je suis Alexis, développeur web fullstack. Français, je suis installé à Tokyo et je travaille en freelance (auto-entrepreneur), à distance.",
+      "Je construis des sites et des applications de bout en bout : base de données, interface et mise en ligne. J'ai réalisé ma première mission client, Chalet Jaïa, et je développe MoriWords, mon application d'apprentissage du japonais.",
+      "En dehors des projets, j'aime aider les personnes qui débutent en code. Expliquer simplement, c'est aussi ce que j'essaie de faire avec mes clients."
+    ],
+    "stackTitle": "Technologies",
+    "languagesTitle": "Langues",
+    "languages": [
+      "Français — langue maternelle",
+      "Anglais — courant (C1)",
+      "Japonais — niveau N4 environ"
+    ]
+  },
   "contact": {
     "eyebrow": "Contact",
-    "titleStart": "Travaillons",
-    "titleAccent": "ensemble",
-    "intro": "Un projet en tête ? Une mission freelance ? Je suis disponible pour en parler."
+    "title": "Parlons de votre projet",
+    "intro": "Un site vitrine, une application ou une simple question ? Décrivez votre besoin en quelques lignes, je vous réponds personnellement.",
+    "directTitle": "Ou écrivez-moi directement",
+    "location": "Basé à Tokyo (UTC+9), je travaille à distance avec des clients en France."
   },
   "form": {
     "name": "Nom",
     "namePlaceholder": "Marie Dupont",
-    "email": "Email",
-    "emailPlaceholder": "toi@exemple.com",
+    "email": "E-mail",
+    "emailPlaceholder": "vous@exemple.fr",
     "message": "Message",
-    "messagePlaceholder": "Ton projet, ta mission...",
+    "messagePlaceholder": "Votre projet, vos besoins, vos délais…",
     "submit": "Envoyer le message",
     "sending": "Envoi en cours…",
     "successTitle": "Message envoyé !",
-    "successText": "Je te réponds dès que possible.",
+    "successText": "Merci, je vous réponds dès que possible.",
     "errors": {
-      "rateLimit": "Attends une minute avant de renvoyer un message.",
-      "required": "Tous les champs sont requis.",
-      "invalidEmail": "Adresse email invalide.",
-      "sendFailed": "Erreur lors de l'envoi. Réessaie plus tard."
+      "rateLimit": "Merci de patienter une minute avant d'envoyer un nouveau message.",
+      "required": "Merci de remplir tous les champs.",
+      "invalidEmail": "Adresse e-mail invalide.",
+      "sendFailed": "L'envoi a échoué. Merci de réessayer plus tard ou de m'écrire directement par e-mail."
     }
   },
   "footer": {

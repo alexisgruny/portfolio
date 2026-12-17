@@ -5,8 +5,9 @@
   },
   "nav": {
     "label": "Main navigation",
-    "about": "About",
     "projects": "Projects",
+    "services": "Services",
+    "about": "About",
     "contact": "Contact",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
@@ -18,16 +19,6 @@
     "available": "Available for new projects",
     "ctaProjects": "See my projects",
     "ctaContact": "Contact me"
-  },
-  "about": {
-    "eyebrow": "About",
-    "title": "Who am I?",
-    "paragraphs": [
-      "Fullstack web developer based in Tokyo. I build apps end to end — from the database to the interface — with an obsession for the details that actually make a difference.",
-      "React and Next.js every day, Node.js on the back end. I like concrete projects with real constraints, not proofs of concept that end up in a drawer."
-    ],
-    "aside": "In the evening, I lose ranked games on League of Legends. Not glorious, but honest.",
-    "stackTitle": "Tech stack"
   },
   "projects": {
     "eyebrow": "Projects",
@@ -76,11 +67,67 @@
       }
     }
   },
+  "services": {
+    "eyebrow": "Services",
+    "title": "How I can help",
+    "exampleLabel": "Example:",
+    "items": [
+      {
+        "title": "Business website",
+        "text": "For small businesses, independent professionals and holiday rentals that want to be found on Google and earn visitors' trust.",
+        "points": [
+          "Custom design, built mobile-first",
+          "Fast loading and solid SEO",
+          "Contact or booking request form",
+          "Launch, then updates whenever you need them"
+        ],
+        "example": "Chalet Jaïa"
+      },
+      {
+        "title": "Custom web application",
+        "text": "When a simple website is no longer enough: user accounts, a database, an internal tool or an online product.",
+        "points": [
+          "User accounts and secure sign-in",
+          "PostgreSQL database",
+          "Clear interface, designed for your users",
+          "Hosting and production deployment"
+        ],
+        "example": "MoriWords"
+      },
+      {
+        "title": "AI integration",
+        "text": "Adding a genuinely useful AI feature to an existing website, while keeping costs under control.",
+        "points": [
+          "Text analysis, summaries or generation",
+          "Caching to limit API calls and costs",
+          "Integration with your current site or tools"
+        ],
+        "example": "MoriWords, 92% of words served without calling the AI"
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "A French developer in Tokyo",
+    "paragraphs": [
+      "I'm Alexis, a fullstack web developer. Originally from France, I live in Tokyo and work remotely as a freelancer.",
+      "I build websites and web applications end to end: database, interface and deployment. I've completed my first client project, Chalet Jaïa, and I build MoriWords, my own Japanese-learning app.",
+      "Outside of projects, I enjoy helping people who are just starting to code. Explaining things clearly is also what I try to do with clients."
+    ],
+    "stackTitle": "Tech stack",
+    "languagesTitle": "Languages",
+    "languages": [
+      "French — native",
+      "English — fluent (C1)",
+      "Japanese — around JLPT N4"
+    ]
+  },
   "contact": {
     "eyebrow": "Contact",
-    "titleStart": "Let's work",
-    "titleAccent": "together",
-    "intro": "Have a project in mind? A freelance assignment or a job opening? I'm happy to talk about it."
+    "title": "Let's work together",
+    "intro": "Have a project in mind, or a position to fill? Send me a few lines and I'll get back to you personally.",
+    "directTitle": "Or reach me directly",
+    "location": "Based in Tokyo (JST, UTC+9)."
   },
   "form": {
     "name": "Name",
@@ -88,16 +135,16 @@
     "email": "Email",
     "emailPlaceholder": "you@example.com",
     "message": "Message",
-    "messagePlaceholder": "Your project, your role...",
+    "messagePlaceholder": "Your project, the role, your timeline…",
     "submit": "Send message",
     "sending": "Sending…",
     "successTitle": "Message sent!",
-    "successText": "I'll get back to you as soon as possible.",
+    "successText": "Thank you, I'll get back to you as soon as possible.",
     "errors": {
       "rateLimit": "Please wait a minute before sending another message.",
-      "required": "All fields are required.",
+      "required": "Please fill in all fields.",
       "invalidEmail": "Invalid email address.",
-      "sendFailed": "Something went wrong. Please try again later."
+      "sendFailed": "Sending failed. Please try again later or email me directly."
     }
   },
   "footer": {

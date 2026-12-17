@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "@/i18n";
+import type { Dictionary } from "@/i18n";
+import { SITE } from "@/site";
 import { ContactForm } from "../contact-form";
 import { Navbar } from "../navbar";
 import { ProjectCard } from "../project-card";
@@ -50,11 +52,9 @@ const STACK = [
   "PHP / Symfony",
 ];
 
-const CONTACT = {
-  email: "alexisgc.dev@gmail.com",
-  github: "https://github.com/alexisgruny",
-  malt: "https://www.malt.fr/profile/alexisgruny",
-};
+const sectionClass = "border-t border-zinc-200 py-24 sm:py-32";
+const smallHeading =
+  "mb-4 text-sm font-semibold uppercase tracking-widest text-zinc-500";
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
@@ -89,21 +89,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               </a>
             </div>
             <p className="mt-10 flex items-center gap-2 text-sm text-zinc-500">
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-accent"
-              />
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
               {t.hero.available}
             </p>
           </div>
         </section>
 
         {/* ── Projects ── */}
-        <section
-          id="projects"
-          aria-labelledby="projects-title"
-          className="border-t border-zinc-200 py-24 sm:py-32"
-        >
+        <section id="projects" aria-labelledby="projects-title" className={sectionClass}>
           <div className={container}>
             <SectionHeading
               id="projects-title"
@@ -118,12 +111,29 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </div>
         </section>
 
+        {/* ── Services ── */}
+        <section id="services" aria-labelledby="services-title" className={sectionClass}>
+          <div className={container}>
+            <SectionHeading
+              id="services-title"
+              eyebrow={t.services.eyebrow}
+              title={t.services.title}
+            />
+            <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              {t.services.items.map((service) => (
+                <li key={service.title}>
+                  <ServiceCard
+                    service={service}
+                    exampleLabel={t.services.exampleLabel}
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         {/* ── About ── */}
-        <section
-          id="about"
-          aria-labelledby="about-title"
-          className="border-t border-zinc-200 py-24 sm:py-32"
-        >
+        <section id="about" aria-labelledby="about-title" className={sectionClass}>
           <div className={container}>
             <SectionHeading
               id="about-title"
@@ -135,22 +145,29 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 {t.about.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
-                <p>{t.about.aside}</p>
               </div>
-              <div>
-                <h3 className="mb-4 text-sm font-semibold uppercase tracking-widest text-zinc-500">
-                  {t.about.stackTitle}
-                </h3>
-                <ul className="flex flex-wrap gap-2">
-                  {STACK.map((tech) => (
-                    <li
-                      key={tech}
-                      className="rounded-full border border-zinc-200 px-3 py-1 text-sm text-zinc-700"
-                    >
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
+              <div className="space-y-10">
+                <div>
+                  <h3 className={smallHeading}>{t.about.stackTitle}</h3>
+                  <ul className="flex flex-wrap gap-2">
+                    {STACK.map((tech) => (
+                      <li
+                        key={tech}
+                        className="rounded-full border border-zinc-200 px-3 py-1 text-sm text-zinc-700"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h3 className={smallHeading}>{t.about.languagesTitle}</h3>
+                  <ul className="space-y-2 text-zinc-700">
+                    {t.about.languages.map((language) => (
+                      <li key={language}>{language}</li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
@@ -160,22 +177,29 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <section
           id="contact"
           aria-labelledby="contact-title"
-          className="border-t border-zinc-200 bg-zinc-50 py-24 sm:py-32"
+          className={`${sectionClass} bg-zinc-50`}
         >
-          <div className={`${container} max-w-2xl`}>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-accent">
-              {t.contact.eyebrow}
-            </p>
-            <h2
-              id="contact-title"
-              className="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl"
-            >
-              {t.contact.titleStart} {t.contact.titleAccent}
-            </h2>
-            <p className="mb-10 mt-4 text-lg leading-relaxed text-zinc-600">
-              {t.contact.intro}
-            </p>
-            <ContactForm lang={lang} t={t.form} />
+          <div className={`${container} grid grid-cols-1 gap-12 md:grid-cols-5`}>
+            <div className="md:col-span-2">
+              <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-accent">
+                {t.contact.eyebrow}
+              </p>
+              <h2
+                id="contact-title"
+                className="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl"
+              >
+                {t.contact.title}
+              </h2>
+              <p className="mb-10 mt-4 text-lg leading-relaxed text-zinc-600">
+                {t.contact.intro}
+              </p>
+              <h3 className={smallHeading}>{t.contact.directTitle}</h3>
+              <ContactLinks />
+              <p className="mt-8 text-sm text-zinc-500">{t.contact.location}</p>
+            </div>
+            <div className="md:col-span-3">
+              <ContactForm lang={lang} t={t.form} />
+            </div>
           </div>
         </section>
       </main>
@@ -191,37 +215,97 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             className="flex flex-wrap items-center justify-center gap-6"
           >
             <li>
-              <a
-                href={CONTACT.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 hover:text-zinc-900"
-              >
-                <GitHubIcon className="h-4 w-4" />
+              <a href={SITE.github} target="_blank" rel="noopener noreferrer" className="hover:text-zinc-900">
                 GitHub
               </a>
             </li>
             <li>
-              <a
-                href={CONTACT.malt}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-zinc-900"
-              >
+              <a href={SITE.malt} target="_blank" rel="noopener noreferrer" className="hover:text-zinc-900">
                 Malt
               </a>
             </li>
             <li>
-              <a
-                href={`mailto:${CONTACT.email}`}
-                className="hover:text-zinc-900"
-              >
-                {CONTACT.email}
+              <a href={`mailto:${SITE.email}`} className="hover:text-zinc-900">
+                {SITE.email}
               </a>
             </li>
           </ul>
         </div>
       </footer>
     </>
+  );
+}
+
+// ─── Sections pieces ──────────────────────────────────────────────────────────
+
+function ServiceCard({
+  service,
+  exampleLabel,
+}: {
+  service: Dictionary["services"]["items"][number];
+  exampleLabel: string;
+}) {
+  return (
+    <div className="flex h-full flex-col rounded-2xl border border-zinc-200 p-6 sm:p-8">
+      <h3 className="mb-3 text-xl font-semibold text-zinc-900">{service.title}</h3>
+      <p className="mb-6 leading-relaxed text-zinc-600">{service.text}</p>
+      <ul className="mb-6 space-y-3 text-zinc-700">
+        {service.points.map((point) => (
+          <li key={point} className="flex gap-3">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              className="mt-0.5 h-5 w-5 shrink-0 text-accent"
+            >
+              <path
+                fillRule="evenodd"
+                d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z"
+                clipRule="evenodd"
+              />
+            </svg>
+            {point}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-auto border-t border-zinc-200 pt-4 text-sm text-zinc-500">
+        {exampleLabel}{" "}
+        <a href="#projects" className="font-medium text-accent hover:text-accent-hover">
+          {service.example}
+        </a>
+      </p>
+    </div>
+  );
+}
+
+function ContactLinks() {
+  const linkClass =
+    "flex items-center gap-3 text-zinc-700 transition-colors hover:text-accent";
+  return (
+    <ul className="space-y-3">
+      <li>
+        <a href={`mailto:${SITE.email}`} className={`${linkClass} font-medium`}>
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5 text-zinc-400">
+            <path d="M3 4a2 2 0 0 0-2 2v1.161l8.441 4.221a1.25 1.25 0 0 0 1.118 0L19 7.162V6a2 2 0 0 0-2-2H3Z" />
+            <path d="m19 8.839-7.77 3.885a2.75 2.75 0 0 1-2.46 0L1 8.839V14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.839Z" />
+          </svg>
+          {SITE.email}
+        </a>
+      </li>
+      <li>
+        <a href={SITE.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          <GitHubIcon className="h-5 w-5 text-zinc-400" />
+          github.com/alexisgruny
+        </a>
+      </li>
+      <li>
+        <a href={SITE.malt} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          <span aria-hidden="true" className="flex h-5 w-5 items-center justify-center rounded bg-zinc-400 text-[11px] font-bold text-white">
+            M
+          </span>
+          Malt
+        </a>
+      </li>
+    </ul>
   );
 }

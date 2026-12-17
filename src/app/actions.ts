@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { Resend } from "resend";
+import { SITE } from "@/site";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const rateLimitMap = new Map<string, number>();
@@ -44,7 +45,7 @@ export async function sendContactEmail(
   try {
     await resend.emails.send({
       from: "Portfolio <onboarding@resend.dev>",
-      to: "alexisgc.dev@gmail.com",
+      to: SITE.email,
       replyTo: email,
       subject: `[Portfolio ${lang}] Message de ${name}`,
       text: `Nom : ${name}\nEmail : ${email}\n\nMessage :\n${message}`,
