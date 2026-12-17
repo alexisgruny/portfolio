@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "title": "Alexis Gruny — Développeur Web Fullstack",
+    "description": "Portfolio d'Alexis Gruny, développeur web fullstack React, Next.js & Node.js. Basé à Tokyo 🇯🇵, disponible en remote."
+  },
+  "nav": {
+    "about": "À propos",
+    "projects": "Projets",
+    "stack": "Stack",
+    "contact": "Contact",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "switchLanguage": "Read in English"
+  },
+  "hero": {
+    "available": "Disponible pour missions",
+    "location": "🇯🇵 Tokyo • Remote",
+    "greeting": "Bonjour, je suis",
+    "tagline": "Je construis des trucs sur internet le jour, je feed en ranked la nuit.",
+    "role": "Développeur Web Fullstack — React, Next.js & Node.js",
+    "ctaContact": "Me contacter",
+    "scroll": "scroll"
+  },
+  "about": {
+    "eyebrow": "À propos",
+    "title": "Qui suis-je ?",
+    "paragraphs": [
+      "Développeur web fullstack basé à Tokyo. Je code des applis de A à Z — de la DB à l'interface — avec une obsession pour les détails qui changent vraiment quelque chose.",
+      "React et Next.js au quotidien, Node.js côté back. J'aime les projets concrets avec de vraies contraintes, pas les PoC qui restent dans un drawer."
+    ],
+    "aside": "Le soir, je feed en ranked sur League of Legends. C'est pas glorieux, mais c'est honnête."
+  },
+  "projects": {
+    "eyebrow": "Projets",
+    "title": "Ce que j'ai construit",
+    "sourceCode": "Code source",
+    "items": {
+      "chalet": {
+        "description": "Site vitrine de location de chalet. Design épuré, performances optimisées et expérience utilisateur soignée.",
+        "imageAlt": "Aperçu du site Chalet JAIA"
+      },
+      "pokemon": {
+        "description": "App React/Node autour des cartes Pokémon. Browse, recherche et gestion de collection.",
+        "imageAlt": "Aperçu de l'app Pokémon TCG Trade"
+      }
+    }
+  },
+  "stack": {
+    "eyebrow": "Stack",
+    "title": "Avec quoi je travaille"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "titleStart": "Travaillons",
+    "titleAccent": "ensemble",
+    "intro": "Un projet en tête ? Une mission freelance ? Je suis disponible pour en parler."
+  },
+  "form": {
+    "name": "Nom",
+    "namePlaceholder": "Alexis Gruny",
+    "email": "Email",
+    "emailPlaceholder": "toi@exemple.com",
+    "message": "Message",
+    "messagePlaceholder": "Ton projet, ta mission...",
+    "submit": "Envoyer le message",
+    "sending": "Envoi en cours…",
+    "successTitle": "Message envoyé !",
+    "successText": "Je te réponds dès que possible.",
+    "errors": {
+      "rateLimit": "Attends une minute avant de renvoyer un message.",
+      "required": "Tous les champs sont requis.",
+      "invalidEmail": "Adresse email invalide.",
+      "sendFailed": "Erreur lors de l'envoi. Réessaie plus tard."
+    }
+  },
+  "footer": {
+    "socialLinks": "Liens sociaux"
+  },
+  "notFound": {
+    "eyebrow": "Erreur 404",
+    "text": "Cette page n'existe pas. Tu t'es peut-être perdu.",
+    "back": "Retour à l'accueil"
+  }
+}

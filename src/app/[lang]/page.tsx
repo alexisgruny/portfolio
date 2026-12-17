@@ -1,27 +1,31 @@
-﻿import type { CSSProperties } from "react";
-import { ContactForm } from "./contact-form";
-import { Navbar } from "./navbar";
-import { ProjectCard } from "./project-card";
-import type { Project } from "./project-card";
-import { ScrollHint } from "./scroll-hint";
-import { ScrollReveal } from "./scroll-reveal";
+import type { CSSProperties } from "react";
+import { notFound } from "next/navigation";
+import { getDictionary, hasLocale } from "@/i18n";
+import { ContactForm } from "../contact-form";
+import { Navbar } from "../navbar";
+import { ProjectCard } from "../project-card";
+import type { Project } from "../project-card";
+import { ScrollHint } from "../scroll-hint";
+import { ScrollReveal } from "../scroll-reveal";
+
+// Only /fr and /en exist; any other first segment is a 404.
+export const dynamicParams = false;
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
+// Texts (description, image alt) live in the dictionaries, under projects.items.<id>.
 const PROJECTS: Project[] = [
   {
+    id: "chalet",
     title: "Chalet Site",
-    description:
-      "Site vitrine de location de chalet. Design épuré, performances optimisées et expérience utilisateur soignée.",
     stack: ["Next.js", "TypeScript"],
     mockupType: "chalet",
     liveUrl: "https://chalet-jaia-preview.vercel.app/",
     githubUrl: "https://github.com/alexisgruny/chalet-site",
   },
   {
+    id: "pokemon",
     title: "Pokemon TCG",
-    description:
-      "App React/Node autour des cartes Pokémon. Browse, recherche et gestion de collection.",
     stack: ["React", "Node.js"],
     mockupType: "pokemon",
     liveUrl: "https://pokemonpockettrade.vercel.app/",
@@ -113,7 +117,11 @@ function StackBadge({ item, delay }: { item: StackItem; delay: number }) {
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
-export default function Home() {
+export default async function Home({ params }: PageProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const t = getDictionary(lang);
+
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white font-sans">
       <div
@@ -122,7 +130,7 @@ export default function Home() {
       />
 
       <ScrollReveal />
-      <Navbar />
+      <Navbar lang={lang} t={t.nav} />
 
       {/* ══════════════════════════════════════════════════════ HERO */}
       <section
@@ -141,10 +149,10 @@ export default function Home() {
           >
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-green-500/30 bg-green-500/5 text-green-400 text-xs font-mono">
               <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-              Disponible pour missions
+              {t.hero.available}
             </div>
             <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-zinc-700/60 text-zinc-500 text-xs font-mono">
-              🇯🇵 Tokyo • Remote
+              {t.hero.location}
             </div>
           </div>
 
@@ -152,7 +160,7 @@ export default function Home() {
             className="animate-hero-in text-rose-400 text-xs font-mono tracking-[0.25em] uppercase"
             style={{ animationDelay: "0.1s" }}
           >
-            Bonjour, je suis
+            {t.hero.greeting}
           </p>
 
           <h1
@@ -181,15 +189,14 @@ export default function Home() {
             className="animate-hero-in text-zinc-500 text-sm sm:text-base italic"
             style={{ animationDelay: "0.95s" }}
           >
-            Je construis des trucs sur internet le jour, je feed en ranked la
-            nuit.
+            {t.hero.tagline}
           </p>
 
           <p
             className="animate-hero-in text-zinc-200 text-lg sm:text-xl font-medium"
             style={{ animationDelay: "1.1s" }}
           >
-            Développeur Web Fullstack — React, Next.js &amp; Node.js
+            {t.hero.role}
           </p>
 
           <div
@@ -200,7 +207,7 @@ export default function Home() {
               href="#contact"
               className="px-6 py-3 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold transition-all duration-200 hover:shadow-[0_0_30px_rgba(244,63,94,0.5)] hover:-translate-y-0.5"
             >
-              Me contacter
+              {t.hero.ctaContact}
             </a>
             <a
               href={CONTACT.github}
@@ -214,7 +221,7 @@ export default function Home() {
           </div>
         </div>
 
-        <ScrollHint />
+        <ScrollHint label={t.hero.scroll} />
       </section>
 
       {/* ══════════════════════════════════════════════════ À PROPOS */}
@@ -224,10 +231,10 @@ export default function Home() {
             <div>
               <div data-animate className="reveal mb-6">
                 <p className="text-rose-400 text-xs font-mono tracking-[0.25em] uppercase mb-2">
-                  À propos
+                  {t.about.eyebrow}
                 </p>
                 <h2 className="text-3xl sm:text-4xl font-bold">
-                  Qui suis-je ?
+                  {t.about.title}
                 </h2>
               </div>
               <div
@@ -235,19 +242,11 @@ export default function Home() {
                 className="reveal space-y-4 text-zinc-400 leading-relaxed"
                 style={{ "--reveal-delay": "0.1s" } as CSSProperties}
               >
-                <p>
-                  Développeur web fullstack basé à Tokyo. Je code des applis de
-                  A à Z — de la DB à l&apos;interface — avec une obsession pour
-                  les détails qui changent vraiment quelque chose.
-                </p>
-                <p>
-                  React et Next.js au quotidien, Node.js côté back. J&apos;aime
-                  les projets concrets avec de vraies contraintes, pas les PoC
-                  qui restent dans un drawer.
-                </p>
+                {t.about.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
                 <p className="text-zinc-500 text-sm italic border-l-2 border-rose-500/40 pl-4">
-                  Le soir, je feed en ranked sur League of Legends. C&apos;est
-                  pas glorieux, mais c&apos;est honnête.
+                  {t.about.aside}
                 </p>
               </div>
             </div>
@@ -316,10 +315,10 @@ export default function Home() {
         <div className="max-w-5xl mx-auto">
           <div data-animate className="reveal mb-14">
             <p className="text-rose-400 text-xs font-mono tracking-[0.25em] uppercase mb-2">
-              Projets
+              {t.projects.eyebrow}
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold">
-              Ce que j&apos;ai construit
+              {t.projects.title}
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -327,6 +326,8 @@ export default function Home() {
               <ProjectCard
                 key={project.title}
                 project={project}
+                texts={t.projects.items[project.id]}
+                sourceCodeLabel={t.projects.sourceCode}
                 delay={i * 0.15}
               />
             ))}
@@ -339,10 +340,10 @@ export default function Home() {
         <div className="max-w-5xl mx-auto">
           <div data-animate className="reveal mb-14">
             <p className="text-cyan-400 text-xs font-mono tracking-[0.25em] uppercase mb-2">
-              Stack
+              {t.stack.eyebrow}
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold">
-              Avec quoi je travaille
+              {t.stack.title}
             </h2>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -362,17 +363,16 @@ export default function Home() {
         <div className="max-w-5xl mx-auto text-center relative z-10">
           <div data-animate className="reveal">
             <p className="text-rose-400 text-xs font-mono tracking-[0.25em] uppercase mb-4">
-              Contact
+              {t.contact.eyebrow}
             </p>
             <h2 className="text-4xl sm:text-6xl font-bold mb-5">
-              Travaillons{" "}
-              <span className="text-rose-400">ensemble</span>
+              {t.contact.titleStart}{" "}
+              <span className="text-rose-400">{t.contact.titleAccent}</span>
             </h2>
             <p className="text-zinc-400 mb-8 max-w-md mx-auto leading-relaxed">
-              Un projet en tête ? Une mission freelance ? Je suis disponible
-              pour en parler.
+              {t.contact.intro}
             </p>
-            <ContactForm />
+            <ContactForm lang={lang} t={t.form} />
           </div>
         </div>
       </section>
@@ -386,7 +386,7 @@ export default function Home() {
           </p>
           <nav
             className="flex gap-6 text-sm text-zinc-500"
-            aria-label="Liens sociaux"
+            aria-label={t.footer.socialLinks}
           >
             <a
               href={CONTACT.github}

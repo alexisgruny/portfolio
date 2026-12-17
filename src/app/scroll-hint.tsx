@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-export function ScrollHint() {
+export function ScrollHint({ label }: { label: string }) {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
@@ -20,7 +20,7 @@ export function ScrollHint() {
       style={{ animationDelay: "1.6s" }}
     >
       <div className="animate-bounce flex flex-col items-center gap-1">
-        <span className="font-mono tracking-widest">scroll</span>
+        <span className="font-mono tracking-widest">{label}</span>
         <svg
           className="w-4 h-4"
           fill="none"

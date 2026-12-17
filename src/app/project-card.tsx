@@ -2,10 +2,14 @@
 
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import type { Dictionary } from "@/i18n";
+
+type ProjectId = keyof Dictionary["projects"]["items"];
+type ProjectTexts = Dictionary["projects"]["items"][ProjectId];
 
 export type Project = {
+  id: ProjectId;
   title: string;
-  description: string;
   stack: string[];
   mockupType: "chalet" | "pokemon";
   liveUrl?: string;
@@ -32,18 +36,22 @@ function GitHubIcon({ className = "w-5 h-5" }: { className?: string }) {
 const MOCKUP_CONFIG = {
   chalet: {
     src: "/DemoChaletJaia.png",
-    alt: "Aperçu du site Chalet JAIA",
     url: "chalet-jaia-preview.vercel.app",
   },
   pokemon: {
     src: "/pokemonTgcp.png",
-    alt: "Aperçu de l'app Pokémon TCG Trade",
     url: "pokemonpockettrade.vercel.app",
   },
 } as const;
 
-function ProjectMockup({ type }: { type: "chalet" | "pokemon" }) {
-  const { src, alt, url } = MOCKUP_CONFIG[type];
+function ProjectMockup({
+  type,
+  alt,
+}: {
+  type: "chalet" | "pokemon";
+  alt: string;
+}) {
+  const { src, url } = MOCKUP_CONFIG[type];
   return (
     <div className="rounded-xl overflow-hidden border border-zinc-700/50 mb-5 select-none">
       <div className="flex items-center gap-1.5 px-3 py-2 bg-zinc-800/80 border-b border-zinc-700/50">
@@ -69,9 +77,13 @@ function ProjectMockup({ type }: { type: "chalet" | "pokemon" }) {
 
 export function ProjectCard({
   project,
+  texts,
+  sourceCodeLabel,
   delay,
 }: {
   project: Project;
+  texts: ProjectTexts;
+  sourceCodeLabel: string;
   delay: number;
 }) {
   return (
@@ -84,7 +96,7 @@ export function ProjectCard({
           window.open(project.liveUrl, "_blank", "noopener,noreferrer");
       }}
     >
-      <ProjectMockup type={project.mockupType} />
+      <ProjectMockup type={project.mockupType} alt={texts.imageAlt} />
 
       <div className="flex items-start justify-between gap-4 mb-2">
         <h3 className="text-lg font-bold text-white">{project.title}</h3>
@@ -93,7 +105,7 @@ export function ProjectCard({
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Code source — ${project.title}`}
+            aria-label={`${sourceCodeLabel} — ${project.title}`}
             className="shrink-0 text-zinc-500 hover:text-white transition-colors pt-0.5"
             onClick={(e) => e.stopPropagation()}
           >
@@ -103,7 +115,7 @@ export function ProjectCard({
       </div>
 
       <p className="text-zinc-400 text-sm leading-relaxed mb-4 flex-1">
-        {project.description}
+        {texts.description}
       </p>
 
       <div className="flex flex-wrap gap-1.5">

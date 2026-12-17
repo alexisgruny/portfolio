@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "title": "Alexis Gruny — Fullstack Web Developer",
+    "description": "Portfolio of Alexis Gruny, fullstack web developer (React, Next.js & Node.js). Based in Tokyo 🇯🇵, available remotely."
+  },
+  "nav": {
+    "about": "About",
+    "projects": "Projects",
+    "stack": "Stack",
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchLanguage": "Lire en français"
+  },
+  "hero": {
+    "available": "Available for work",
+    "location": "🇯🇵 Tokyo • Remote",
+    "greeting": "Hi, I'm",
+    "tagline": "I build things on the internet by day and lose ranked games by night.",
+    "role": "Fullstack Web Developer — React, Next.js & Node.js",
+    "ctaContact": "Contact me",
+    "scroll": "scroll"
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "Who am I?",
+    "paragraphs": [
+      "Fullstack web developer based in Tokyo. I build apps end to end — from the database to the interface — with an obsession for the details that actually make a difference.",
+      "React and Next.js every day, Node.js on the back end. I like concrete projects with real constraints, not proofs of concept that end up in a drawer."
+    ],
+    "aside": "In the evening, I lose ranked games on League of Legends. Not glorious, but honest."
+  },
+  "projects": {
+    "eyebrow": "Projects",
+    "title": "What I've built",
+    "sourceCode": "Source code",
+    "items": {
+      "chalet": {
+        "description": "Showcase website for a holiday chalet rental. Clean design, optimized performance and a polished user experience.",
+        "imageAlt": "Preview of the Chalet JAIA website"
+      },
+      "pokemon": {
+        "description": "React/Node app around Pokémon cards. Browse, search and manage your collection.",
+        "imageAlt": "Preview of the Pokémon TCG Trade app"
+      }
+    }
+  },
+  "stack": {
+    "eyebrow": "Stack",
+    "title": "What I work with"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "titleStart": "Let's work",
+    "titleAccent": "together",
+    "intro": "Have a project in mind? A freelance assignment or a job opening? I'm happy to talk about it."
+  },
+  "form": {
+    "name": "Name",
+    "namePlaceholder": "Jane Doe",
+    "email": "Email",
+    "emailPlaceholder": "you@example.com",
+    "message": "Message",
+    "messagePlaceholder": "Your project, your role...",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "successTitle": "Message sent!",
+    "successText": "I'll get back to you as soon as possible.",
+    "errors": {
+      "rateLimit": "Please wait a minute before sending another message.",
+      "required": "All fields are required.",
+      "invalidEmail": "Invalid email address.",
+      "sendFailed": "Something went wrong. Please try again later."
+    }
+  },
+  "footer": {
+    "socialLinks": "Social links"
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "text": "This page doesn't exist. You may be lost.",
+    "back": "Back to home"
+  }
+}
