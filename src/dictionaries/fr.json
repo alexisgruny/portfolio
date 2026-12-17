@@ -31,16 +31,44 @@
   },
   "projects": {
     "eyebrow": "Projets",
-    "title": "Ce que j'ai construit",
+    "title": "Ce que j'ai réalisé",
+    "visit": "Voir le site",
     "sourceCode": "Code source",
+    "newTab": "(nouvel onglet)",
     "items": {
       "chalet": {
-        "description": "Site vitrine de location de chalet. Design épuré, performances optimisées et expérience utilisateur soignée.",
-        "imageAlt": "Aperçu du site Chalet JAIA"
+        "type": "Mission client · Site vitrine",
+        "summary": "Site vitrine pour une location de vacances à Gérardmer, dans les Vosges.",
+        "details": [
+          {
+            "label": "Problème",
+            "text": "Les propriétaires avaient besoin d'un site à eux pour présenter le chalet et recevoir des demandes de réservation en direct."
+          },
+          {
+            "label": "Solution",
+            "text": "Un site rapide et responsive : galerie photos optimisée, tarifs, informations d'accès, formulaire de demande de réservation et référencement soigné."
+          },
+          {
+            "label": "Résultat",
+            "text": "Le site est en ligne sur chaletjaia.fr : les voyageurs découvrent le chalet et envoient leur demande directement aux propriétaires."
+          }
+        ],
+        "imageAlt": "Page d'accueil du site Chalet Jaïa : photo du chalet en bois sous la neige et bouton « Demander une réservation »"
       },
-      "pokemon": {
-        "description": "App React/Node autour des cartes Pokémon. Browse, recherche et gestion de collection.",
-        "imageAlt": "Aperçu de l'app Pokémon TCG Trade"
+      "moriwords": {
+        "type": "Projet personnel · Application web",
+        "summary": "Application d'apprentissage du japonais pour francophones, conçue, développée et mise en ligne seul.",
+        "details": [
+          {
+            "label": "Fonctionnalités",
+            "text": "Analyse de phrases mot par mot, fiches de révision, export Anki, cours pour débutants et comptes utilisateurs."
+          },
+          {
+            "label": "Point fort technique",
+            "text": "Un cache PostgreSQL et un dictionnaire pré-traduit de 3 300 mots du JLPT : 92 % des mots sont servis sans appel à l'API d'IA, d'où des réponses plus rapides et des coûts réduits."
+          }
+        ],
+        "imageAlt": "Page d'accueil de MoriWords : une phrase japonaise découpée mot par mot, avec la traduction en français du mot sélectionné"
       }
     }
   },

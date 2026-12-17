@@ -17,23 +17,25 @@ export const dynamicParams = false;
 
 // ─── Data (not translated) ────────────────────────────────────────────────────
 
-// Texts (description, image alt) live in the dictionaries, under projects.items.<id>.
+// Texts (summary, details, image alt) live in the dictionaries, under projects.items.<id>.
 const PROJECTS: Project[] = [
   {
     id: "chalet",
-    title: "Chalet Site",
-    stack: ["Next.js", "TypeScript"],
-    mockupType: "chalet",
-    liveUrl: "https://chalet-jaia-preview.vercel.app/",
+    title: "Chalet Jaïa",
+    image: "/projects/chalet-jaia.png",
+    logo: "/projects/chalet-jaia-logo.png",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Resend"],
+    liveUrl: "https://www.chaletjaia.fr",
     githubUrl: "https://github.com/alexisgruny/chalet-site",
   },
   {
-    id: "pokemon",
-    title: "Pokemon TCG",
-    stack: ["React", "Node.js"],
-    mockupType: "pokemon",
-    liveUrl: "https://pokemonpockettrade.vercel.app/",
-    githubUrl: "https://github.com/alexisgruny/Pokemon-tcg-test",
+    id: "moriwords",
+    title: "MoriWords",
+    image: "/projects/moriwords.png",
+    logo: "/projects/moriwords-logo.png",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS", "Claude API"],
+    liveUrl: "https://moriwords.com",
+    githubUrl: "https://github.com/alexisgruny/MoriWords",
   },
 ];
 
@@ -108,14 +110,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               eyebrow={t.projects.eyebrow}
               title={t.projects.title}
             />
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+            <div className="space-y-20 sm:space-y-28">
               {PROJECTS.map((project) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  texts={t.projects.items[project.id]}
-                  sourceCodeLabel={t.projects.sourceCode}
-                />
+                <ProjectCard key={project.id} project={project} t={t.projects} />
               ))}
             </div>
           </div>

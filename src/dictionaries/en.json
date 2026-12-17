@@ -32,15 +32,43 @@
   "projects": {
     "eyebrow": "Projects",
     "title": "What I've built",
+    "visit": "Visit website",
     "sourceCode": "Source code",
+    "newTab": "(opens in a new tab)",
     "items": {
       "chalet": {
-        "description": "Showcase website for a holiday chalet rental. Clean design, optimized performance and a polished user experience.",
-        "imageAlt": "Preview of the Chalet JAIA website"
+        "type": "Client project · Business website",
+        "summary": "Website for a holiday rental in Gérardmer, in the Vosges mountains (France).",
+        "details": [
+          {
+            "label": "Challenge",
+            "text": "The owners needed a website of their own to showcase the chalet and receive booking requests directly."
+          },
+          {
+            "label": "Solution",
+            "text": "A fast, responsive website: optimized photo gallery, rates, directions, a booking request form and careful SEO."
+          },
+          {
+            "label": "Result",
+            "text": "The site is live at chaletjaia.fr: guests can explore the chalet and send their request straight to the owners."
+          }
+        ],
+        "imageAlt": "Chalet Jaïa home page: photo of the wooden chalet in the snow and a “Request a booking” button"
       },
-      "pokemon": {
-        "description": "React/Node app around Pokémon cards. Browse, search and manage your collection.",
-        "imageAlt": "Preview of the Pokémon TCG Trade app"
+      "moriwords": {
+        "type": "Personal project · Web application",
+        "summary": "A Japanese-learning app for French speakers, designed, built and launched on my own.",
+        "details": [
+          {
+            "label": "Features",
+            "text": "Word-by-word sentence analysis, flashcards, Anki export, a beginner course and user accounts."
+          },
+          {
+            "label": "Technical highlight",
+            "text": "A PostgreSQL cache plus a pre-translated dictionary of 3,300 JLPT words: 92% of words are served without calling the AI API, which means faster responses and lower costs."
+          }
+        ],
+        "imageAlt": "MoriWords home page: a Japanese sentence split word by word, with the French translation of the selected word"
       }
     }
   },
