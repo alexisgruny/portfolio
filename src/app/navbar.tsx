@@ -24,6 +24,8 @@ export function Navbar({ lang, t }: { lang: Locale; t: Dictionary["nav"] }) {
   const langSwitch = (
     <Link
       href={`/${otherLang}`}
+      // Not prefetched: most visitors never switch language.
+      prefetch={false}
       hrefLang={otherLang}
       lang={otherLang}
       aria-label={`${otherLang.toUpperCase()} — ${t.switchLanguage}`}
