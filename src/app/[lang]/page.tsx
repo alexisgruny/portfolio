@@ -52,7 +52,7 @@ const STACK = [
   "PHP / Symfony",
 ];
 
-const sectionClass = "border-t border-zinc-200 py-24 sm:py-32";
+const sectionClass = "screen-section border-t border-zinc-200 py-16 sm:py-24";
 const smallHeading =
   "mb-4 text-sm font-semibold uppercase tracking-widest text-zinc-500";
 
@@ -91,7 +91,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       <main>
         {/* ── Hero ── */}
-        <section id="top" className="pb-24 pt-20 sm:pb-36 sm:pt-32">
+        <section id="top" className="screen-section py-16 sm:py-24">
           <div className={container}>
             <p className="mb-6 text-sm font-semibold uppercase tracking-widest text-accent">
               {t.hero.role}

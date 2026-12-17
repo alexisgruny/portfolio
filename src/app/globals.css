@@ -26,9 +26,27 @@ html {
   }
 }
 
+/* Sticky header: h-16 (4rem) + 1px bottom border. */
+:root {
+  --header-height: calc(4rem + 1px);
+}
+
 /* Leave room for the sticky header when jumping to a section. */
 section[id] {
-  scroll-margin-top: 4rem;
+  scroll-margin-top: var(--header-height);
+}
+
+/*
+ * Each section fills at least the visible screen under the header, content
+ * centred vertically, so a jump to a section shows only that section.
+ * svh = small viewport height: stable on mobile when the URL bar shows/hides.
+ */
+.screen-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100svh - var(--header-height));
 }
 
 body {
